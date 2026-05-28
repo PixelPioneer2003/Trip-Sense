@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.tripsense.ui.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_signupFragment"
+            app:destination="@id/signupFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_adminDashboardFragment"
+            app:destination="@id/adminDashboardFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_userHomeFragment"
+            app:destination="@id/userHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signupFragment"
+        android:name="com.example.tripsense.ui.SignupFragment"
+        android:label="Signup"
+        tools:layout="@layout/fragment_signup">
+        <action
+            android:id="@+id/action_signupFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_signupFragment_to_userHomeFragment"
+            app:destination="@id/userHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="com.example.tripsense.ui.AdminDashboardFragment"
+        android:label="Admin Dashboard"
+        tools:layout="@layout/fragment_admin_dashboard">
+        <action
+            android:id="@+id/action_adminDashboardFragment_to_addLocationFragment"
+            app:destination="@id/addLocationFragment" />
+        <action
+            android:id="@+id/action_adminDashboardFragment_to_addOutageFragment"
+            app:destination="@id/addOutageFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/userHomeFragment"
+        android:name="com.example.tripsense.ui.UserHomeFragment"
+        android:label="User Home"
+        tools:layout="@layout/fragment_user_home">
+        <action
+            android:id="@+id/action_userHomeFragment_to_outageDetailsFragment"
+            app:destination="@id/outageDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addLocationFragment"
+        android:name="com.example.tripsense.ui.AddLocationFragment"
+        android:label="Add Location"
+        tools:layout="@layout/fragment_add_location" />
+
+    <fragment
+        android:id="@+id/addOutageFragment"
+        android:name="com.example.tripsense.ui.AddOutageFragment"
+        android:label="Add Outage"
+        tools:layout="@layout/fragment_add_outage" />
+
+    <fragment
+        android:id="@+id/outageDetailsFragment"
+        android:name="com.example.tripsense.ui.OutageDetailsFragment"
+        android:label="{locationName}"
+        tools:layout="@layout/fragment_outage_details">
+        <argument
+            android:name="locationId"
+            app:argType="string" />
+        <argument
+            android:name="locationName"
+            app:argType="string" />
+    </fragment>
+</navigation>
